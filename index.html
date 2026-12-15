@@ -2,27 +2,59 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10061a">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Наши альбомы</title>
-<link rel="icon" href="neon/apple-touch-icon.png">
-<style>
-  body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-       background:#10061a;color:#f5e9ff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px;box-sizing:border-box}
-  h1{font-weight:600;font-size:2rem;margin:0 0 28px;color:#ff8fc0;text-shadow:0 0 18px rgba(255,80,160,.55)}
-  ul{list-style:none;padding:0;margin:0;width:100%;max-width:420px}
-  li{margin:0 0 14px}
-  a{display:block;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,143,192,.35);
-    color:#f5e9ff;text-decoration:none;transition:background .2s}
-  a:hover{background:rgba(255,143,192,.15)}
-  a b{display:block;font-size:1.15rem;margin-bottom:4px}
-  a span{opacity:.75;font-size:.95rem}
-</style>
+<meta name="description" content="Полка с нашими альбомами воспоминаний">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121a2e">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Альбомы">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/json" id="shelf-data">{"albums":[{"title":"Наш неоновый альбом","slug":"neon","url":"https://sergeyduvakin.github.io/neon/","repo":"SergeyDuvakin/album-neon","cover":"https://sergeyduvakin.github.io/neon/og.jpg","theme":"Неон (Настя & Сергей)","created":"2026-10-03","status":"published","privacy":"locked (код из 4 цифр)"}],"look":{"_doc":"Оформление корешка и свечения книги на полке. Ключ = slug. Не часть карточки альбома. Если slug нет здесь, цвета берутся из хеша slug.","neon":{"spine":"#2a0f3a","spine2":"#4a1a5e","foil":"#ff8fc0","glow":"255,95,162","focus":[0.5,0.48]}},"lqip":{"neon":"data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAABwAwCdASoQABUAPu1iqU2ppaOiMAgBMB2JQBWABDm8xxfdYuAA/vDECCiD/0G8HevXyp8bUVEiREVysQsCFg1Me1GG0EWsCrvZEDZL8tDHdyKTnzYjPSX8JPkN4AAA"}}</script>
+  <script type="module" crossorigin src="./assets/index-DdXBODWt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/style-DOOPjzgH.css">
 </head>
 <body>
-<h1>Наши альбомы ♥</h1>
-<ul>
-  <li><a href="neon/"><b>Неоновый альбом</b><span>18 воспоминаний: Москва, Минск, Бобруйск, Грузия</span></a></li>
-</ul>
+<div class="room" id="room">
+  <div class="wall" aria-hidden="true"></div>
+  <div class="pool" id="pool" aria-hidden="true"></div>
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+  <div class="lamp" id="lamp" aria-hidden="true">
+    <div class="lamp-swing">
+      <svg viewBox="0 0 120 150" width="120" height="150"><defs>
+        <linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9a066"/><stop offset=".5" stop-color="#ffd9a8"/><stop offset="1" stop-color="#b9783f"/></linearGradient></defs>
+        <rect x="58" y="0" width="4" height="62" fill="#0b1020"/>
+        <path d="M24 108 Q30 66 60 62 Q90 66 96 108 Z" fill="url(#sh)"/>
+        <rect x="22" y="106" width="76" height="6" rx="3" fill="#8a5a30"/>
+        <ellipse cx="60" cy="114" rx="22" ry="6" fill="#fff2d6"/>
+      </svg>
+      <i class="lamp-glow"></i>
+    </div>
+  </div>
+  <main class="stage" id="stage">
+    <header class="hd">
+      <p class="eyebrow intro" style="--i:0">Настя &amp; Сергей</p>
+      <h1 aria-label="Наши альбомы"><span class="w intro" style="--i:1" aria-hidden="true">Наши</span> <span class="w w-it intro" style="--i:2" aria-hidden="true">альбомы</span></h1>
+      <p class="sub intro" style="--i:3"><span id="count"></span> на полке</p>
+    </header>
+    <section class="shelves" id="shelves" aria-label="Полка с альбомами"></section>
+    <footer class="ft intro" style="--i:9"><p>Новые альбомы появляются на полке сами</p></footer>
+  </main>
+  <noscript><ul class="plain"><li><a href="https://sergeyduvakin.github.io/neon/">Наш неоновый альбом</a></li></ul></noscript>
+</div>
+<div class="sheet" id="sheet" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+    <button class="grab" type="button" data-close aria-label="Закрыть"><i></i></button>
+    <div class="sheet-body" id="sheet-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

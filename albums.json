@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "albums": [
+    {
+      "title": "Наш неоновый альбом",
+      "slug": "neon",
+      "url": "https://sergeyduvakin.github.io/neon/",
+      "repo": "SergeyDuvakin/album-neon",
+      "cover": "https://sergeyduvakin.github.io/neon/og.jpg",
+      "theme": "Неон (Настя & Сергей)",
+      "created": "2026-10-03",
+      "status": "published",
+      "privacy": "locked (код из 4 цифр)"
+    }
+  ]
+}
